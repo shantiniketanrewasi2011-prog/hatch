@@ -70,8 +70,10 @@ const cards = [...track.querySelectorAll(".shot-card")];
 const dotsWrap = document.getElementById("shotDots");
 let shotIndex = 0, shotTimer;
 function visibleCards() {
-  // One screenshot at a time, framed like a real phone display.
-  return 1;
+  // Show multiple individual iPhone mockups on wide screens, one on phones.
+  const cardWidth = 250;
+  const gap = 22;
+  return Math.max(1, Math.floor((viewport.clientWidth + gap) / (cardWidth + gap)));
 }
 function maxShotIndex() { return Math.max(0, cards.length - visibleCards()); }
 function buildDots() {
@@ -91,7 +93,7 @@ function updateDots() {
 function goToShot(index) {
   shotIndex = Math.max(0, Math.min(index, maxShotIndex()));
   const first = cards[0];
-  const step = first.getBoundingClientRect().width + 18;
+  const step = first.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).gap) || 22);
   track.style.transform = "translateX(-" + (shotIndex * step) + "px)";
   updateDots();
 }
