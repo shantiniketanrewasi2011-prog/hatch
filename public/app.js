@@ -1,6 +1,6 @@
 // Official Amusic links supplied by the developer.
 const AMUSIC_CONFIG = {
-  downloads: { android: "https://gofile.io/d/Aj78yB5S", windows: "", apple: "" },
+  downloads: { android: "https://github.com/shantiniketanrewasi2011-prog/Amusic.app/releases/download/First_release/Amusic.apk", windows: "", apple: "" },
   github: "https://github.com/shantiniketanrewasi2011-prog/Amusic.app",
   instagram: "", // Add the exact public profile URL when available.
   email: "ayushrajyou87@gmail.com"
