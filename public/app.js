@@ -31,15 +31,44 @@ function notify(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
-// Verified download links only. Buttons without a verified URL stay inactive
-// (aria-disabled, so they can still explain themselves when clicked).
+// Verified download links only. Android starts automatically 5 seconds after
+// the landing page opens; visitors can also tap the button to start immediately.
 document.querySelectorAll("[data-download]").forEach(button => {
   const key = button.dataset.download;
   const url = AMUSIC_CONFIG.downloads[key];
   if (url) {
     button.removeAttribute("aria-disabled");
-    button.textContent = "Download " + (key === "windows" ? "PC Version" : key === "android" ? "Android APK" : "Apple Version") + " ↓";
-    button.addEventListener("click", () => window.open(url, "_blank", "noopener,noreferrer"));
+    let secondsLeft = key === "android" ? 5 : 0;
+    let countdownTimer = null;
+    let started = false;
+    const label = key === "windows" ? "PC Version" : key === "android" ? "Android APK" : "Apple Version";
+    const startDownload = () => {
+      if (started) return;
+      started = true;
+      if (countdownTimer) clearInterval(countdownTimer);
+      button.disabled = true;
+      button.textContent = "Starting download…";
+      window.location.assign(url);
+    };
+    if (key === "android") {
+      button.setAttribute("aria-label", "Android APK download starts automatically in 5 seconds");
+      button.textContent = "Download starts in " + secondsLeft + "…";
+      countdownTimer = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft > 0) {
+          button.textContent = "Download starts in " + secondsLeft + "…";
+          button.setAttribute("aria-label", "Android APK download starts automatically in " + secondsLeft + " seconds");
+        } else {
+          startDownload();
+        }
+      }, 1000);
+    } else {
+      button.textContent = "Download " + label + " ↓";
+    }
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      startDownload();
+    });
   } else {
     button.addEventListener("click", () => notify("This download will open once the official release is verified."));
   }
