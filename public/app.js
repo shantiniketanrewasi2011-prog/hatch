@@ -123,6 +123,13 @@ viewport.addEventListener("touchend", event => {
 window.addEventListener("resize", () => { buildDots(); goToShot(shotIndex); });
 buildDots(); goToShot(0); restartShots();
 
+// Mark screenshot assets ready as soon as each optimized image has decoded.
+document.querySelectorAll(".shot-frame img").forEach(img => {
+  const markReady = () => img.classList.add("is-loaded");
+  if (img.complete && img.naturalWidth > 0) markReady();
+  else { img.addEventListener("load", markReady, { once: true }); img.addEventListener("error", () => img.classList.add("is-loaded"), { once: true }); }
+});
+
 // Screenshot preview dialog enlarges the clearly marked illustrative preview until real captures are supplied.
 const dialog = document.getElementById("shotDialog");
 const dialogPreview = document.getElementById("dialogPreview");
