@@ -101,7 +101,7 @@ function stopShots() { clearInterval(shotTimer); }
 function restartShots() {
   stopShots();
   if (prefersReducedMotion || document.hidden) return;
-  shotTimer = setInterval(() => goToShot(shotIndex >= maxShotIndex() ? 0 : shotIndex + 1), 2500);
+  shotTimer = setInterval(() => goToShot(shotIndex >= maxShotIndex() ? 0 : shotIndex + 1), 1500);
 }
 document.getElementById("shotPrev").addEventListener("click", () => { goToShot(shotIndex - 1); restartShots(); });
 document.getElementById("shotNext").addEventListener("click", () => { goToShot(shotIndex + 1); restartShots(); });

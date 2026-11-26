@@ -1,35 +1,17 @@
-/* Generated using AppDeploy UI skill */
-/* Clean supplied logo: show only the mark, without a rotating halo or badge */
-.brand img,.hero-logo img,.stage-core img,.footer-brand img{object-fit:contain;background:transparent;filter:none}
-.hero-logo{position:relative;isolation:auto;width:max-content;margin:28px 0 0;padding:0;display:block}
-.hero-logo:before,.hero-logo:after{display:none!important;content:none!important}
-.hero-logo img{position:relative;z-index:1;width:205px;height:205px;margin:0;object-fit:contain;filter:none;animation:logoArrive .9s cubic-bezier(.2,.8,.2,1) both}
-.stage-core{background:transparent;border:0;box-shadow:none}
-.stage-core img{width:108px;height:108px;filter:none}
-@media(max-width:650px){.hero-logo{padding:0}.hero-logo img{width:175px;height:175px}}
-/* Screenshot gallery: preserve each screenshot's natural ratio and show every pixel */
-#screenshots .shot-viewport{max-width:1240px;padding:18px 10px 28px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#123b2a44,transparent 68%)}
-#screenshots .shot-track{gap:24px;align-items:flex-start}
-#screenshots .shot-card{flex:0 0 clamp(230px,27vw,310px);width:clamp(230px,27vw,310px);min-width:0;gap:13px}
-#screenshots .shot-frame.shot-image{display:flex;align-items:center;justify-content:center;width:100%;height:auto;min-height:0;aspect-ratio:auto;padding:5px;border:1px solid #45d99b;border-radius:17px;background:#06120d;box-shadow:0 8px 24px #0007,0 0 0 1px #8bffc51a;overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease}
-#screenshots .shot-frame.shot-image:before,#screenshots .shot-frame.shot-image:after{display:none!important;content:none!important}
-#screenshots .shot-frame.shot-image:hover{transform:none;box-shadow:0 10px 30px #0008,0 0 18px #19d98b35}
-#screenshots .shot-frame.shot-image img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;object-position:center;border-radius:12px;background:#050a07;opacity:1;transform:none!important;filter:none!important}
-#screenshots .shot-card:hover .shot-frame.shot-image img{transform:none!important;filter:none!important}
-#screenshots .shot-caption{width:100%;padding:0 5px 10px;text-align:center}
-#screenshots .shot-caption>span{display:inline-block;margin-bottom:6px;color:#45e6a3;font-size:10px;font-weight:800;letter-spacing:.2em}
-#screenshots .shot-caption h3{margin:0 0 6px;color:#f4fff9;font-size:17px;font-weight:700}
-#screenshots .shot-caption p{max-width:270px;margin:0 auto;color:#aab9b0;font-size:12px;line-height:1.55}
-#screenshots .shot-dots{max-width:1100px;margin:10px auto 0;gap:6px;flex-wrap:wrap}
-#screenshots .shot-dots button{width:5px;height:5px;background:#ffffff35}
-#screenshots .shot-dots button.active{width:18px;background:#25e69a;box-shadow:0 0 12px #25e69a88}
-@media(max-width:760px){
- #screenshots .shot-viewport{padding:12px 0 20px}
- #screenshots .shot-track{gap:16px}
- #screenshots .shot-card{flex-basis:calc(100vw - 64px);width:calc(100vw - 64px)}
- #screenshots .shot-frame.shot-image{width:100%;height:auto;min-height:0;aspect-ratio:auto;padding:4px;border-radius:15px}
- #screenshots .shot-frame.shot-image img{width:100%;height:auto;max-height:74vh;border-radius:11px}
- #screenshots .shot-caption h3{font-size:16px}
- #screenshots .shot-caption p{font-size:11px}
+{
+    "path": "public/carousel-overrides.css",
+    "text": "/* Generated using AppDeploy UI skill */\n/* Clean supplied logo: show only the mark, without a rotating halo or badge */\n.brand img,.hero-logo img,.stage-core img,.footer-brand img{object-fit:contain;background:transparent;filter:none}\n.hero-logo{position:relative;isolation:auto;width:max-content;margin:28px 0 0;padding:0;display:block}\n.hero-logo:before,.hero-logo:after{display:none!important;content:none!important}\n.hero-logo img{position:relative;z-index:1;width:205px;height:205px;margin:0;object-fit:contain;filter:none;animation:logoArrive .9s cubic-bezier(.2,.8,.2,1) both}\n.stage-core{background:transparent;border:0;box-shadow:none}\n.stage-core img{width:108px;height:108px;filter:none}\n@media(max-width:650px){.hero-logo{padding:0}.hero-logo img{width:175px;height:175px}}\n/* Screenshot gallery: preserve each screenshot's natural ratio and show every pixel */\n#screenshots .shot-viewport{max-width:1240px;padding:18px 10px 28px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#123b2a44,transparent 68%)}\n#screenshots .shot-track{gap:24px;align-items:flex-start}\n#screenshots .shot-card{flex:0 0 clamp(230px,27vw,310px);width:clamp(230px,27vw,310px);min-width:0;gap:13px}\n#screenshots .shot-frame.shot-image{display:flex;align-items:center;justify-content:center;width:100%;height:auto;min-height:0;aspect-ratio:auto;padding:5px;border:1px solid #45d99b;border-radius:17px;background:#06120d;box-shadow:0 8px 24px #0007,0 0 0 1px #8bffc51a;overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease}\n#screenshots .shot-frame.shot-image:before,#screenshots .shot-frame.shot-image:after{display:none!important;content:none!important}\n#screenshots .shot-frame.shot-image:hover{transform:none;box-shadow:0 10px 30px #0008,0 0 18px #19d98b35}\n#screenshots .shot-frame.shot-image img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;object-position:center;border-radius:12px;background:#050a07;opacity:1;transform:none!important;filter:none!important}\n#screenshots .shot-card:hover .shot-frame.shot-image img{transform:none!important;filter:none!important}\n#screenshots .shot-caption{width:100%;padding:0 5px 10px;text-align:center}\n#screenshots .shot-caption>span{display:inline-block;margin-bottom:6px;color:#45e6a3;font-size:10px;font-weight:800;letter-spacing:.2em}\n#screenshots .shot-caption h3{margin:0 0 6px;color:#f4fff9;font-size:17px;font-weight:700}\n#screenshots .shot-caption p{max-width:270px;margin:0 auto;color:#aab9b0;font-size:12px;line-height:1.55}\n#screenshots .shot-dots{max-width:1100px;margin:10px auto 0;gap:6px;flex-wrap:wrap}\n#screenshots .shot-dots button{width:5px;height:5px;background:#ffffff35}\n#screenshots .shot-dots button.active{width:18px;background:#25e69a;box-shadow:0 0 12px #25e69a88}\n@media(max-width:760px){\n #screenshots .shot-viewport{padding:12px 0 20px}\n #screenshots .shot-track{gap:16px}\n #screenshots .shot-card{flex-basis:calc(100vw - 64px);width:calc(100vw - 64px)}\n #screenshots .shot-frame.shot-image{width:100%;height:auto;min-height:0;aspect-ratio:auto;padding:4px;border-radius:15px}\n #screenshots .shot-frame.shot-image img{width:100%;height:auto;max-height:74vh;border-radius:11px}\n #screenshots .shot-caption h3{font-size:16px}\n #screenshots .shot-caption p{font-size:11px}\n}\n@media(prefers-reduced-motion:reduce){#screenshots .shot-track,#screenshots .shot-frame.shot-image{transition:none}}",
+    "hash": "32dbe12af3f26e48743aa5bcb633b8b972133d2b8157a2dbdce768cdcfcb57aa",
+    "total_lines": 35
 }
-@media(prefers-reduced-motion:reduce){#screenshots .shot-track,#screenshots .shot-frame.shot-image{transition:none}}
+
+/* Soft emerald lighting behind the Amusic logo and screenshot cards */
+.hero-logo{isolation:isolate}
+.hero-logo:after{content:"";display:block!important;position:absolute;z-index:-1;inset:8% -12%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,#21e99b55 0%,#12b97830 34%,#0b9e6b12 58%,transparent 76%);filter:blur(22px);opacity:.95;animation:amusicLogoBackGlow 4s ease-in-out infinite alternate}
+.stage-core{position:relative;isolation:isolate}
+.stage-core:before{content:"";position:absolute;z-index:-1;inset:-35%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#1fe99b45 0%,#0dbd7b25 38%,transparent 72%);filter:blur(24px);animation:amusicLogoBackGlow 4.8s ease-in-out infinite alternate-reverse}
+#screenshots .shot-frame.shot-image{position:relative;isolation:isolate;box-shadow:0 8px 24px #0008,0 0 18px #19d98b20,0 0 42px #19d98b12}
+#screenshots .shot-frame.shot-image:after{content:"";display:block!important;position:absolute;z-index:-1;inset:-18px;border-radius:24px;pointer-events:none;background:radial-gradient(ellipse at center,#20e99a38 0%,#10b87920 42%,transparent 74%);filter:blur(18px);opacity:.85}
+#screenshots .shot-card:nth-child(3n+2) .shot-frame.shot-image:after{background:radial-gradient(ellipse at center,#65edba32 0%,#10b8791c 45%,transparent 75%)}
+@keyframes amusicLogoBackGlow{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.hero-logo:after,.stage-core:before{animation:none!important}}
