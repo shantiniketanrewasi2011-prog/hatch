@@ -46,17 +46,17 @@ function updateDownloadCountdown() {
   const message = "Amusic Android APK download begins in " + secondsLeft + " sec";
   if (navDownload) navDownload.innerHTML = message + " <span>↓</span>";
   if (downloadFlashText) downloadFlashText.textContent = message;
-  if (androidButton) androidButton.textContent = "Download starts in " + secondsLeft + "…";
+  if (androidButton) androidButton.textContent = "Download APK ↓";
 }
 function startAndroidDownload(force = false) {
-  if (!androidUrl || downloadStarted || (autoDownloadCancelled && !force)) return;
+  if (!androidUrl || (autoDownloadCancelled && !force)) return;
   downloadStarted = true;
   if (countdownTimer) clearInterval(countdownTimer);
   if (downloadFlash) downloadFlash.classList.remove("show");
   if (navDownload) navDownload.textContent = "Starting download…";
   if (androidButton) {
-    androidButton.disabled = true;
-    androidButton.textContent = "Starting download…";
+    androidButton.disabled = false;
+    androidButton.textContent = "Download APK ↓";
   }
   window.location.assign(androidUrl);
 }
