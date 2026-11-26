@@ -43,7 +43,7 @@ let secondsLeft = 5;
 let autoDownloadCancelled = false;
 let downloadStarted = false;
 function updateDownloadCountdown() {
-  const message = "Download begins in " + secondsLeft + " sec";
+  const message = "Amusic Android APK download begins in " + secondsLeft + " sec";
   if (navDownload) navDownload.innerHTML = message + " <span>↓</span>";
   if (downloadFlashText) downloadFlashText.textContent = message;
   if (androidButton) androidButton.textContent = "Download starts in " + secondsLeft + "…";
