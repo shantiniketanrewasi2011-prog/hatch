@@ -28,3 +28,12 @@ html{scroll-behavior:smooth}
 .shot-dialog .dialog-close{position:absolute;top:10px;right:12px;z-index:2;width:38px;height:38px;border:1px solid #3de4a0;border-radius:50%;background:#0b2419;color:#fff;font-size:25px;cursor:pointer}
 @media(max-width:650px){.shot-dialog{width:96vw;padding:48px 10px 14px;border-radius:15px}#dialogPreview img{max-height:78vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Clear, always-visible screenshot navigation arrows */
+#screenshots .screenshot-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#screenshots .carousel-buttons{display:flex;align-items:center;gap:10px}
+#screenshots .carousel-buttons button{display:grid;place-items:center;width:46px;height:46px;min-width:46px;border:1px solid #35d99a;border-radius:50%;background:linear-gradient(145deg,#123d2b,#07150e);color:#eafff4;font-size:25px;font-weight:700;line-height:1;box-shadow:0 0 16px #19d98b28;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+#screenshots .carousel-buttons button:hover{transform:scale(1.08);background:#145b3c;box-shadow:0 0 22px #19d98b55}
+#screenshots .carousel-buttons button:focus-visible{outline:3px solid #b2ffd9;outline-offset:3px}
+#screenshots .carousel-buttons button:active{transform:scale(.96)}
+@media(max-width:650px){#screenshots .carousel-buttons{gap:8px}#screenshots .carousel-buttons button{width:42px;height:42px;min-width:42px;font-size:23px}}
