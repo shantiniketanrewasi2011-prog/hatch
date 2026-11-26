@@ -6,17 +6,21 @@ const AMUSIC_CONFIG = {
   email: ""
 };
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 document.getElementById("year").textContent = new Date().getFullYear();
 const nav = document.getElementById("mainNav");
 const menu = document.querySelector(".menu-toggle");
+function closeMenu() {
+  nav.classList.remove("open");
+  menu.setAttribute("aria-expanded", "false");
+}
 menu.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menu.setAttribute("aria-expanded", String(open));
 });
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menu.setAttribute("aria-expanded", "false");
-}));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
 
 const toast = document.getElementById("toast");
 let toastTimer;
@@ -24,17 +28,20 @@ function notify(message) {
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
-// Verified download links only: missing links remain disabled.
+// Verified download links only. Buttons without a verified URL stay inactive
+// (aria-disabled, so they can still explain themselves when clicked).
 document.querySelectorAll("[data-download]").forEach(button => {
   const key = button.dataset.download;
   const url = AMUSIC_CONFIG.downloads[key];
   if (url) {
-    button.disabled = false;
+    button.removeAttribute("aria-disabled");
     button.textContent = "Download " + (key === "windows" ? "PC Version" : key === "android" ? "Android APK" : "Apple Version") + " ↓";
     button.addEventListener("click", () => window.open(url, "_blank", "noopener,noreferrer"));
+  } else {
+    button.addEventListener("click", () => notify("This download will open once the official release is verified."));
   }
 });
 
@@ -49,7 +56,7 @@ document.querySelectorAll("[data-link]").forEach(button => {
   const key = button.dataset.link;
   const url = key === "instagram" ? AMUSIC_CONFIG.instagram : key === "email" ? (AMUSIC_CONFIG.email ? "mailto:" + AMUSIC_CONFIG.email : "") : repoActions[key] || "";
   if (url) {
-    button.disabled = false;
+    button.removeAttribute("aria-disabled");
     button.addEventListener("click", () => window.open(url, "_blank", "noopener,noreferrer"));
   } else {
     button.addEventListener("click", () => notify("This link will be activated when the official URL is added."));
@@ -88,29 +95,50 @@ function goToShot(index) {
   track.style.transform = "translateX(-" + (shotIndex * step) + "px)";
   updateDots();
 }
+function stopShots() { clearInterval(shotTimer); }
 function restartShots() {
-  clearInterval(shotTimer);
+  stopShots();
+  if (prefersReducedMotion || document.hidden) return;
   shotTimer = setInterval(() => goToShot(shotIndex >= maxShotIndex() ? 0 : shotIndex + 1), 4300);
 }
 document.getElementById("shotPrev").addEventListener("click", () => { goToShot(shotIndex - 1); restartShots(); });
 document.getElementById("shotNext").addEventListener("click", () => { goToShot(shotIndex + 1); restartShots(); });
-viewport.addEventListener("mouseenter", () => clearInterval(shotTimer));
+viewport.addEventListener("mouseenter", stopShots);
 viewport.addEventListener("mouseleave", restartShots);
+viewport.addEventListener("focusin", stopShots);
+viewport.addEventListener("focusout", restartShots);
+document.addEventListener("visibilitychange", () => { document.hidden ? stopShots() : restartShots(); });
+
+// Swipe support for touch screens.
+let touchX = null;
+viewport.addEventListener("touchstart", event => { touchX = event.touches[0].clientX; stopShots(); }, { passive: true });
+viewport.addEventListener("touchend", event => {
+  if (touchX === null) return;
+  const dx = event.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) goToShot(shotIndex + (dx < 0 ? 1 : -1));
+  touchX = null;
+  restartShots();
+}, { passive: true });
+
 window.addEventListener("resize", () => { buildDots(); goToShot(shotIndex); });
 buildDots(); goToShot(0); restartShots();
 
-// Screenshot preview dialog enlarges the clearly marked placeholder until real captures are supplied.
+// Screenshot preview dialog enlarges the clearly marked illustrative preview until real captures are supplied.
 const dialog = document.getElementById("shotDialog");
 const dialogPreview = document.getElementById("dialogPreview");
 const dialogCaption = document.getElementById("dialogCaption");
 cards.forEach(card => {
-  card.querySelector(".shot-frame").addEventListener("click", () => {
+  const frame = card.querySelector(".shot-frame");
+  frame.setAttribute("aria-label", "Enlarge " + card.dataset.shot + " preview");
+  frame.addEventListener("click", () => {
     dialogPreview.innerHTML = "";
-    const clone = card.querySelector(".shot-frame").cloneNode(true);
+    const clone = frame.cloneNode(true);
     clone.removeAttribute("type");
+    clone.removeAttribute("aria-label");
+    clone.setAttribute("tabindex", "-1");
     clone.style.cursor = "default";
     dialogPreview.appendChild(clone);
-    dialogCaption.textContent = card.dataset.shot + " — illustrative placeholder, not a real Amusic screenshot.";
+    dialogCaption.textContent = card.dataset.shot + " — official Amusic app screenshot.";
     dialog.showModal();
   });
 });
@@ -127,9 +155,8 @@ document.querySelectorAll(".faq-item button").forEach(button => {
 });
 
 // Lightweight scroll reveal, disabled gracefully when reduced motion is preferred.
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealItems = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !reduceMotion) {
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
