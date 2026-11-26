@@ -43,7 +43,7 @@ const repo = AMUSIC_CONFIG.github.replace(/\/$/, "");
 const repoActions = {
   github: repo,
   issues: repo ? repo + "/issues" : "",
-  contribute: repo ? repo + "/blob/main/CONTRIBUTING.md" : ""
+  contribute: repo ? repo + "/pulls" : ""
 };
 document.querySelectorAll("[data-link]").forEach(button => {
   const key = button.dataset.link;
