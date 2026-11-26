@@ -39,7 +39,7 @@ const downloadFlashText = document.getElementById("downloadFlashText");
 const cancelAutoDownload = document.getElementById("cancelAutoDownload");
 const androidButton = document.getElementById("androidDownload");
 let countdownTimer = null;
-let secondsLeft = 10;
+let secondsLeft = 5;
 let autoDownloadCancelled = false;
 let downloadStarted = false;
 function updateDownloadCountdown() {
