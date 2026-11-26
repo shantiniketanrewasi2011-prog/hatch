@@ -70,8 +70,8 @@ const cards = [...track.querySelectorAll(".shot-card")];
 const dotsWrap = document.getElementById("shotDots");
 let shotIndex = 0, shotTimer;
 function visibleCards() {
-  if (!cards.length) return 1;
-  return Math.max(1, Math.floor((viewport.clientWidth + 18) / (cards[0].getBoundingClientRect().width + 18)));
+  // One screenshot at a time, framed like a real phone display.
+  return 1;
 }
 function maxShotIndex() { return Math.max(0, cards.length - visibleCards()); }
 function buildDots() {
@@ -99,7 +99,7 @@ function stopShots() { clearInterval(shotTimer); }
 function restartShots() {
   stopShots();
   if (prefersReducedMotion || document.hidden) return;
-  shotTimer = setInterval(() => goToShot(shotIndex >= maxShotIndex() ? 0 : shotIndex + 1), 4300);
+  shotTimer = setInterval(() => goToShot(shotIndex >= maxShotIndex() ? 0 : shotIndex + 1), 2500);
 }
 document.getElementById("shotPrev").addEventListener("click", () => { goToShot(shotIndex - 1); restartShots(); });
 document.getElementById("shotNext").addEventListener("click", () => { goToShot(shotIndex + 1); restartShots(); });
