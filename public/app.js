@@ -66,7 +66,7 @@ document.querySelectorAll("[data-link]").forEach(button => {
 // Responsive screenshot carousel; advances left-to-right content (slides move right-to-left).
 const viewport = document.querySelector(".shot-viewport");
 const track = document.getElementById("shotTrack");
-const cards = [...track.querySelectorAll(".shot-card")];
+let cards = [...track.querySelectorAll(".shot-card")];
 const dotsWrap = document.getElementById("shotDots");
 let shotIndex = 0, shotTimer;
 function visibleCards() {
@@ -123,34 +123,57 @@ viewport.addEventListener("touchend", event => {
 }, { passive: true });
 
 window.addEventListener("resize", () => { buildDots(); goToShot(shotIndex); });
-buildDots(); goToShot(0); restartShots();
 
-// Mark screenshot assets ready as soon as each optimized image has decoded.
-document.querySelectorAll(".shot-frame img").forEach(img => {
-  const markReady = () => img.classList.add("is-loaded");
-  if (img.complete && img.naturalWidth > 0) markReady();
-  else { img.addEventListener("load", markReady, { once: true }); img.addEventListener("error", () => img.classList.add("is-loaded"), { once: true }); }
-});
-
-// Screenshot preview dialog enlarges the clearly marked illustrative preview until real captures are supplied.
-const dialog = document.getElementById("shotDialog");
-const dialogPreview = document.getElementById("dialogPreview");
-const dialogCaption = document.getElementById("dialogCaption");
-cards.forEach(card => {
-  const frame = card.querySelector(".shot-frame");
-  frame.setAttribute("aria-label", "Enlarge " + card.dataset.shot + " preview");
-  frame.addEventListener("click", () => {
-    dialogPreview.innerHTML = "";
-    const clone = frame.cloneNode(true);
-    clone.removeAttribute("type");
-    clone.removeAttribute("aria-label");
-    clone.setAttribute("tabindex", "-1");
-    clone.style.cursor = "default";
-    dialogPreview.appendChild(clone);
-    dialogCaption.textContent = card.dataset.shot + " — official Amusic app screenshot.";
-    dialog.showModal();
+// Wait for gallery images, retain portrait screenshots only, then initialise the carousel.
+async function preparePortraitGallery() {
+  const allImages = [...track.querySelectorAll(".shot-card img")];
+  await Promise.all(allImages.map(async img => {
+    try {
+      if (img.decode) await img.decode();
+      else if (!img.complete) await new Promise(resolve => {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      });
+    } catch (_) {}
+    img.classList.add("is-loaded");
+  }));
+  track.querySelectorAll(".shot-card").forEach(card => {
+    const img = card.querySelector("img");
+    if (!img.naturalWidth || !img.naturalHeight || img.naturalHeight <= img.naturalWidth) card.remove();
   });
-});
+  cards = [...track.querySelectorAll(".shot-card")];
+  cards.forEach((card, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    const label = card.querySelector(".shot-caption > span");
+    if (label) label.textContent = "SCREEN " + number;
+    const img = card.querySelector("img");
+    if (img) img.alt = "Amusic portrait app screenshot " + number;
+  });
+  buildDots();
+  goToShot(0);
+  restartShots();
+
+  const dialog = document.getElementById("shotDialog");
+  const dialogPreview = document.getElementById("dialogPreview");
+  const dialogCaption = document.getElementById("dialogCaption");
+  cards.forEach(card => {
+    const frame = card.querySelector(".shot-frame");
+    frame.setAttribute("aria-label", "Enlarge " + card.dataset.shot + " preview");
+    frame.addEventListener("click", () => {
+      dialogPreview.innerHTML = "";
+      const source = frame.querySelector("img");
+      const image = document.createElement("img");
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      image.decoding = "async";
+      dialogPreview.appendChild(image);
+      dialogCaption.textContent = card.dataset.shot + " — tap outside or close to return.";
+      dialog.showModal();
+    });
+  });
+}
+preparePortraitGallery();
+const dialog = document.getElementById("shotDialog");
 dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 
