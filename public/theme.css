@@ -121,3 +121,14 @@ body{background-color:#050d0a;background-image:radial-gradient(ellipse at 50% -1
 @media(max-width:850px){.immersive-section{grid-template-columns:1fr;gap:25px;min-height:unset}.immersive-copy{max-width:650px}.immersive-stage{height:420px}.feature-group:nth-child(n){animation:none}}
 @media(max-width:650px){.immersive-section{padding-top:78px;padding-bottom:78px}.immersive-stage{height:360px;border-radius:24px}.orbit-a{width:190px}.orbit-b{width:275px}.orbit-c{width:330px}.stage-core{width:125px;height:125px;border-radius:30px}.stage-core img{width:60px;height:60px}.stage-chip{padding:9px 11px}.chip-a{left:5%;top:17%}.chip-b{right:4%;top:26%}.chip-c{left:8%;bottom:15%}.stage-equalizer{right:7%;bottom:10%}.contact-corner-social{right:14px;bottom:14px;top:auto;width:36px;height:36px}.motion-band-track{gap:24px}.motion-band-track span{font-size:10px;letter-spacing:2.5px}}
 @media(prefers-reduced-motion:reduce){.motion-band-track,.orbit,.stage-core,.stage-chip,.stage-equalizer i,.hero-visual .phone-shell,.feature-group:nth-child(n){animation:none!important}}
+/* Top-of-page automatic download notice */
+.nav-cta{border:1px solid #54e3a1;background:linear-gradient(135deg,#20c982,#087c50);color:#03170e;cursor:pointer;font:700 13px 'DM Sans';white-space:nowrap}
+.nav-cta span{margin-left:6px}
+.download-flash{position:fixed;z-index:120;top:88px;left:50%;transform:translate(-50%,-12px);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 28px);padding:12px 16px;border:1px solid #56e8a6a8;border-radius:14px;background:linear-gradient(110deg,#09271bfa,#07150ff7);box-shadow:0 12px 40px #0009,0 0 28px #19d88935;color:#eafff3;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;backdrop-filter:blur(16px)}
+.download-flash.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.download-flash strong{font:700 13px 'Space Grotesk';letter-spacing:.2px;white-space:nowrap}
+.download-flash button{border:1px solid #7be9b5;border-radius:9px;padding:7px 12px;background:#143d2b;color:#bff8d9;font:700 12px 'DM Sans';cursor:pointer}
+.download-flash button:hover{background:#1b6242}
+.flash-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#50f5a6;box-shadow:0 0 12px #50f5a6;animation:flashBlink .8s ease-in-out infinite alternate}
+@keyframes flashBlink{to{opacity:.35;transform:scale(.75)}}
+@media(max-width:650px){.nav-cta{font-size:10px;padding:9px 10px}.download-flash{top:76px;gap:8px;padding:10px 11px}.download-flash strong{font-size:11px}.download-flash button{padding:6px 9px;font-size:11px}}

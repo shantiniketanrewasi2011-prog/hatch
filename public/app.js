@@ -31,48 +31,71 @@ function notify(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
-// Verified download links only. Android starts automatically 5 seconds after
-// the landing page opens; visitors can also tap the button to start immediately.
-document.querySelectorAll("[data-download]").forEach(button => {
-  const key = button.dataset.download;
-  const url = AMUSIC_CONFIG.downloads[key];
-  if (url) {
+// Five-second Android download countdown, shown in the top navigation and flash notice.
+const androidUrl = AMUSIC_CONFIG.downloads.android;
+const navDownload = document.getElementById("navDownloadCountdown");
+const downloadFlash = document.getElementById("downloadFlash");
+const downloadFlashText = document.getElementById("downloadFlashText");
+const cancelAutoDownload = document.getElementById("cancelAutoDownload");
+const androidButton = document.getElementById("androidDownload");
+let countdownTimer = null;
+let secondsLeft = 5;
+let autoDownloadCancelled = false;
+let downloadStarted = false;
+function updateDownloadCountdown() {
+  const message = "Download begins in " + secondsLeft + " sec";
+  if (navDownload) navDownload.innerHTML = message + " <span>↓</span>";
+  if (downloadFlashText) downloadFlashText.textContent = message;
+  if (androidButton) androidButton.textContent = "Download starts in " + secondsLeft + "…";
+}
+function startAndroidDownload(force = false) {
+  if (!androidUrl || downloadStarted || (autoDownloadCancelled && !force)) return;
+  downloadStarted = true;
+  if (countdownTimer) clearInterval(countdownTimer);
+  if (downloadFlash) downloadFlash.classList.remove("show");
+  if (navDownload) navDownload.textContent = "Starting download…";
+  if (androidButton) {
+    androidButton.disabled = true;
+    androidButton.textContent = "Starting download…";
+  }
+  window.location.assign(androidUrl);
+}
+function cancelAndroidAutoDownload() {
+  if (downloadStarted || autoDownloadCancelled) return;
+  autoDownloadCancelled = true;
+  if (countdownTimer) clearInterval(countdownTimer);
+  if (downloadFlash) downloadFlash.classList.remove("show");
+  if (navDownload) navDownload.innerHTML = "Download APK <span>↓</span>";
+  if (androidButton) androidButton.textContent = "Download APK ↓";
+  notify("Automatic download cancelled. Tap Download APK whenever you're ready.");
+}
+if (androidUrl) {
+  document.querySelectorAll("[data-download='android']").forEach(button => {
     button.removeAttribute("aria-disabled");
-    let secondsLeft = key === "android" ? 5 : 0;
-    let countdownTimer = null;
-    let started = false;
-    const label = key === "windows" ? "PC Version" : key === "android" ? "Android APK" : "Apple Version";
-    const startDownload = () => {
-      if (started) return;
-      started = true;
-      if (countdownTimer) clearInterval(countdownTimer);
-      button.disabled = true;
-      button.textContent = "Starting download…";
-      window.location.assign(url);
-    };
-    if (key === "android") {
-      button.setAttribute("aria-label", "Android APK download starts automatically in 5 seconds");
-      button.textContent = "Download starts in " + secondsLeft + "…";
-      countdownTimer = setInterval(() => {
-        secondsLeft -= 1;
-        if (secondsLeft > 0) {
-          button.textContent = "Download starts in " + secondsLeft + "…";
-          button.setAttribute("aria-label", "Android APK download starts automatically in " + secondsLeft + " seconds");
-        } else {
-          startDownload();
-        }
-      }, 1000);
-    } else {
-      button.textContent = "Download " + label + " ↓";
-    }
     button.addEventListener("click", event => {
       event.preventDefault();
-      startDownload();
+      if (countdownTimer) clearInterval(countdownTimer);
+      autoDownloadCancelled = true;
+      if (downloadFlash) downloadFlash.classList.remove("show");
+      startAndroidDownload(true);
     });
-  } else {
+  });
+  if (navDownload) navDownload.addEventListener("click", () => {
+    startAndroidDownload(true);
+  });
+  if (cancelAutoDownload) cancelAutoDownload.addEventListener("click", cancelAndroidAutoDownload);
+  updateDownloadCountdown();
+  if (downloadFlash) downloadFlash.classList.add("show");
+  countdownTimer = setInterval(() => {
+    secondsLeft -= 1;
+    if (secondsLeft > 0) updateDownloadCountdown();
+    else startAndroidDownload();
+  }, 1000);
+} else {
+  document.querySelectorAll("[data-download]").forEach(button => {
     button.addEventListener("click", () => notify("This download will open once the official release is verified."));
-  }
-});
+  });
+}
 
 // GitHub actions are derived from the repository URL, never guessed.
 const repo = AMUSIC_CONFIG.github.replace(/\/$/, "");
