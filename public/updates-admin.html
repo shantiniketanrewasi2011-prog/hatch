@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07130e"><link rel="icon" type="image/png" sizes="192x192" href="/amusic-logo-new.png"><link rel="apple-touch-icon" sizes="180x180" href="/amusic-logo-new.png"><title>Amusic Update Manager</title>
+<meta name="theme-color" content="#07130e"><link rel="icon" type="image/png" sizes="192x192" href="/amusic-logo-new.png"><link rel="apple-touch-icon" sizes="180x180" href="/amusic-logo-new.png"><title>Arythm Update Manager</title>
 <style>
 :root{color-scheme:dark;--bg:#07110c;--panel:#101e16;--line:#244331;--green:#5cf0a6;--muted:#a6b9ad}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#173b28 0,transparent 38%),var(--bg);color:#f2fff7;font:15px/1.5 Inter,system-ui,sans-serif;padding:28px 16px}
@@ -11,10 +11,10 @@ h1{font-size:clamp(27px,5vw,38px);line-height:1.1;margin:10px 0}p{color:var(--mu
 input,textarea{width:100%;border:1px solid #31533e;background:#08140d;color:#fff;border-radius:12px;padding:13px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--green)}textarea{min-height:112px;resize:vertical}
 button{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:750;cursor:pointer}.primary{background:var(--green);color:#062012}.danger{background:#49202a;color:#ffdbe1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.status{min-height:24px;margin-top:14px;color:var(--green)}.item{border-top:1px solid var(--line);padding:14px 0}.item strong{display:block}.tag{font-size:12px;color:var(--green)}.small{font-size:13px}
 </style></head>
-<body><main><div class="brand">AMUSIC · CONTROL CENTER</div><section class="panel">
-<h1>App Update Manager</h1><p>Publish one live update notice. The Amusic app will fetch this notice whenever it opens.</p>
+<body><main><div class="brand">ARYTHM · CONTROL CENTER</div><section class="panel">
+<h1>App Update Manager</h1><p>Publish one live update notice. The Arythm app will fetch this notice whenever it opens.</p>
 <form id="publishForm">
-<label for="title">Update title *</label><input id="title" maxlength="100" required placeholder="Example: Amusic v1.2 is available">
+<label for="title">Update title *</label><input id="title" maxlength="100" required placeholder="Example: Arythm v1.2 is available">
 <label for="message">Message *</label><textarea id="message" maxlength="1200" required placeholder="Tell users what changed and what they should do."></textarea>
 <label for="version">Version (optional)</label><input id="version" maxlength="40" placeholder="1.2.0">
 <label for="actionUrl">Download / details link (optional, HTTPS)</label><input id="actionUrl" maxlength="500" type="url" placeholder="https://...">
@@ -24,7 +24,7 @@ button{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:75
 </main>
 <script>
 const statusEl=document.getElementById('status'),historyEl=document.getElementById('history');
-async function api(method,body){const r=await fetch('/api/admin/updates',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'manual'});if(r.status===401||r.type==='opaqueredirect'){const d=r.status===401?await r.json().catch(()=>({})):{};location.href=d.login_url||'https://hatchable.com/console/login';throw new Error('Please sign in as the Amusic project owner.')}if(r.status===403){throw new Error('This Hatchable account is not an Amusic project admin.')}const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed');return d}
+async function api(method,body){const r=await fetch('/api/admin/updates',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'manual'});if(r.status===401||r.type==='opaqueredirect'){const d=r.status===401?await r.json().catch(()=>({})):{};location.href=d.login_url||'https://hatchable.com/console/login';throw new Error('Please sign in as the Arythm project owner.')}if(r.status===403){throw new Error('This Hatchable account is not an Arythm project admin.')}const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed');return d}
 async function load(){try{const d=await api('GET');historyEl.innerHTML=d.updates.length?d.updates.map(x=>'<article class="item"><span class="tag">'+(x.is_active?'● LIVE':'○ INACTIVE')+(x.version?' · v'+esc(x.version):'')+'</span><strong>'+esc(x.title)+'</strong><p class="small">'+esc(x.message)+'</p></article>').join(''):'<p>No notices published yet.</p>'}catch(e){historyEl.textContent=e.message}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('publishForm').addEventListener('submit',async e=>{e.preventDefault();statusEl.textContent='Publishing…';try{await api('POST',{title:title.value,message:message.value,version:version.value,action_url:actionUrl.value});statusEl.textContent='Update notice is now live in the app API.';e.target.reset();await load()}catch(err){statusEl.textContent=err.message}});
