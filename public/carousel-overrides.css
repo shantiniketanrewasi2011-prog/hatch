@@ -37,3 +37,38 @@ html{scroll-behavior:smooth}
 #screenshots .carousel-buttons button:focus-visible{outline:3px solid #b2ffd9;outline-offset:3px}
 #screenshots .carousel-buttons button:active{transform:scale(.96)}
 @media(max-width:650px){#screenshots .carousel-buttons{gap:8px}#screenshots .carousel-buttons button{width:42px;height:42px;min-width:42px;font-size:23px}}
+
+/* Generated using AppDeploy UI skill */
+/* Amusic creator signature + premium studio finish */
+.creator-ribbon{position:relative;z-index:60;min-height:64px;padding:10px clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,34px);overflow:hidden;background:radial-gradient(ellipse at 50% 130%,#20df9650,transparent 58%),linear-gradient(100deg,#06130d,#0d2d1e 48%,#06130d);border-bottom:1px solid #5ce8ae55;box-shadow:0 8px 32px #0005,inset 0 -1px #b2ffd91a}
+.creator-ribbon:before,.creator-ribbon:after{content:"";position:absolute;top:50%;width:clamp(24px,12vw,170px);height:1px;background:linear-gradient(90deg,transparent,#54e9ad99);pointer-events:none}
+.creator-ribbon:before{left:0}.creator-ribbon:after{right:0;transform:rotate(180deg)}
+.creator-kicker{font:700 9px 'Space Grotesk',sans-serif;letter-spacing:2.7px;color:#91bca7;white-space:nowrap}
+.creator-name{font:600 clamp(13px,2vw,17px) 'Space Grotesk',sans-serif;letter-spacing:2.4px;color:#d8f9e8;white-space:nowrap}
+.creator-name b{font-size:1.22em;font-weight:700;color:#72f4b8;text-shadow:0 0 18px #37e69c8c;letter-spacing:3px}
+.creator-mark{color:#6cf2b2;font-size:23px;text-shadow:0 0 20px #29df91;animation:creatorSpin 16s linear infinite}
+.nav-wrap{top:0}
+.hero{min-height:820px}
+.hero-copy h1{font-size:clamp(58px,8vw,106px);line-height:.94;letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 55px #0007}
+.hero-copy h1 span{filter:drop-shadow(0 0 24px #22d58b35)}
+.hero-copy>p{font-size:clamp(15px,1.5vw,18px);max-width:480px;line-height:1.9}
+.hero-logo img{width:clamp(170px,18vw,230px);height:clamp(170px,18vw,230px)}
+.section-top h2,.about-copy h2,.github-copy h2,.contact-card h2{font-size:clamp(38px,5.2vw,68px);letter-spacing:-.055em;line-height:1.02}
+.eyebrow{letter-spacing:3px}
+.feature-group,.download-card,.github-panel,.contact-card{border-color:#4ce6a94a;box-shadow:0 25px 85px #0006,inset 0 1px #ffffff0c,0 0 34px #12c9850a}
+.feature-group{position:relative;overflow:hidden}
+.feature-group:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#4ce9ac,transparent);opacity:.65}
+.feature-group:hover,.download-card:hover{box-shadow:0 28px 90px #0008,0 0 48px #16c98b25,inset 0 1px #ffffff14}
+.screens-section{position:relative;isolation:isolate}
+.screens-section:before{content:"";position:absolute;inset:10% 0;background:radial-gradient(ellipse at 50% 50%,#0c9d6520,transparent 62%);z-index:-1;pointer-events:none}
+.trust-strip{border-block:1px solid #4ce6a92b;background:linear-gradient(90deg,#07130d,#0b2117,#07130d);padding:20px 16px;gap:clamp(14px,4vw,48px)}
+.trust-strip span{font-size:10px;letter-spacing:2.3px;color:#b5d9c5}
+.trust-strip i{width:5px;height:5px;background:#55e9a8;box-shadow:0 0 12px #55e9a8;border-radius:50%}
+.motion-band{padding:25px 0}
+.download-btn{box-shadow:0 10px 35px #16c98b33,0 0 0 1px #7cf4bd22 inset}
+.download-btn:hover{box-shadow:0 12px 42px #16c98b66}
+.footer{border-top:1px solid #39d99b35}
+@keyframes creatorSpin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.creator-ribbon{min-height:58px;gap:12px;padding:9px 12px}.creator-kicker{font-size:7px;letter-spacing:1.3px}.creator-name{font-size:12px;letter-spacing:1.2px}.creator-name b{letter-spacing:1.7px}.creator-mark{font-size:18px}.hero{min-height:unset}.hero-copy h1{font-size:clamp(48px,13vw,76px)}.trust-strip{flex-wrap:wrap}.trust-strip span{font-size:8px;letter-spacing:1.4px}}
+@media(max-width:390px){.creator-kicker{display:none}.creator-name{font-size:11px}.hero-copy h1{font-size:47px}}
+@media(prefers-reduced-motion:reduce){.creator-mark{animation:none!important}}
