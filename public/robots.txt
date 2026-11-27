@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /updates-admin.html
+Sitemap: https://amusic-music-app.hatchable.site/sitemap.xml
