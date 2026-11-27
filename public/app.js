@@ -42,7 +42,7 @@ const visitorKey = (() => {
       localStorage.setItem("arythm_visitor_key", key);
     }
     return key;
-  } catch (_) { return "session-" + Math.random().toString(36).slice(2); }
+  } catch (_) { return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }); }
 })();
 function communityPost(action, extra = {}, keepalive = false) {
   return fetch("/api/community", {
