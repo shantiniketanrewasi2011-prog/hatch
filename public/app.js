@@ -31,6 +31,84 @@ function notify(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
+// Anonymous, privacy-light community analytics. A random browser token is used; no name, email or phone is collected for counters.
+const visitorKey = (() => {
+  try {
+    let key = localStorage.getItem("arythm_visitor_key");
+    if (!key) {
+      key = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+      }));
+      localStorage.setItem("arythm_visitor_key", key);
+    }
+    return key;
+  } catch (_) { return "session-" + Math.random().toString(36).slice(2); }
+})();
+function communityPost(action, extra = {}, keepalive = false) {
+  return fetch("/api/community", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, visitor_key: visitorKey, ...extra }), keepalive
+  });
+}
+communityPost("visit").catch(() => {});
+const likeButton = document.getElementById("communityLike");
+const likedBefore = localStorage.getItem("arythm_liked") === "yes";
+if (likeButton) {
+  likeButton.classList.toggle("liked", likedBefore);
+  likeButton.textContent = likedBefore ? "♥ You love Arythm" : "♡ I love Arythm";
+  likeButton.addEventListener("click", async () => {
+    const next = localStorage.getItem("arythm_liked") !== "yes";
+    try {
+      await communityPost(next ? "like" : "unlike");
+      localStorage.setItem("arythm_liked", next ? "yes" : "no");
+      likeButton.classList.toggle("liked", next);
+      likeButton.textContent = next ? "♥ You love Arythm" : "♡ I love Arythm";
+      loadCommunity();
+    } catch (_) { notify("Could not update your response. Please try again."); }
+  });
+}
+async function loadCommunity() {
+  try {
+    const response = await fetch("/api/community");
+    const data = await response.json();
+    if (!response.ok || !data.success) return;
+    const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = Number(value).toLocaleString(); };
+    put("publicVisitors", data.stats.visitors);
+    put("publicDownloads", data.stats.downloads);
+    put("publicLikes", data.stats.likes);
+    const list = document.getElementById("communityComments");
+    if (list) {
+      list.replaceChildren();
+      if (!data.comments.length) {
+        const empty = document.createElement("p"); empty.className = "community-note"; empty.textContent = "No approved comments yet. Be the first to share feedback."; list.appendChild(empty);
+      } else data.comments.forEach(item => {
+        const card = document.createElement("article"); card.className = "community-comment";
+        const name = document.createElement("strong"); name.textContent = item.display_name;
+        const message = document.createElement("p"); message.textContent = item.body;
+        card.append(name, message); list.appendChild(card);
+      });
+    }
+  } catch (_) {}
+}
+loadCommunity();
+const communityForm = document.getElementById("communityForm");
+if (communityForm) communityForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = document.getElementById("communityStatus");
+  const send = communityForm.querySelector("button[type=submit]");
+  status.textContent = "Sending for review…"; send.disabled = true;
+  try {
+    const response = await communityPost("comment", {
+      name: document.getElementById("communityName").value,
+      message: document.getElementById("communityMessage").value
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Could not send comment.");
+    communityForm.reset(); status.textContent = "Thanks! Your comment is waiting for approval.";
+  } catch (error) { status.textContent = error.message; }
+  finally { send.disabled = false; }
+});
+
 // Five-second Android download countdown, shown in the top navigation and flash notice.
 const androidUrl = AMUSIC_CONFIG.downloads.android;
 const navDownload = document.getElementById("navDownloadCountdown");
@@ -53,7 +131,8 @@ function startAndroidDownload(force = false) {
   downloadStarted = true;
   if (countdownTimer) clearInterval(countdownTimer);
   if (downloadFlash) downloadFlash.classList.remove("show");
-  if (navDownload) navDownload.textContent = "Starting download…";
+  if (navDownload) navDownload.innerHTML = "Download APK <span>↓</span>";
+  communityPost("download", {}, true).catch(() => {});
   if (androidButton) {
     androidButton.disabled = false;
     androidButton.textContent = "Download APK ↓";
