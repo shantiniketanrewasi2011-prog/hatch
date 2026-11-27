@@ -1,9 +1,11 @@
 import { db } from 'hatchable';
+import { requireArythmAdmin } from 'lib/admin-auth.js';
 
-export const access = 'admin';
+export const access = 'public';
 export const methods = ['GET', 'POST', 'DELETE'];
 
 export default async function (req, res) {
+  if (!(await requireArythmAdmin(req, res))) return;
   if (req.method === 'GET') {
     const result = await db.query(
       "SELECT id, title, message, version, action_url, is_active, created_at FROM app_updates ORDER BY created_at DESC LIMIT 30"

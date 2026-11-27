@@ -1,9 +1,11 @@
 import { db } from 'hatchable';
+import { requireArythmAdmin } from 'lib/admin-auth.js';
 
-export const access = 'admin';
+export const access = 'public';
 export const methods = ['GET', 'POST'];
 
 export default async function (req, res) {
+  if (!(await requireArythmAdmin(req, res))) return;
   if (req.method === 'GET') {
     const [visitors, downloads, likes, comments, recent] = await Promise.all([
       db.query('SELECT COUNT(*)::int AS total FROM arythm_visitors'),
