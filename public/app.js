@@ -74,7 +74,7 @@ async function loadCommunity() {
     if (!response.ok || !data.success) return;
     const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = Number(value).toLocaleString(); };
     put("publicVisitors", data.stats.visitors);
-    put("publicDownloads", data.stats.downloads);
+    put("publicDownloads", data.stats.github_downloads);
     put("publicLikes", data.stats.likes);
     const list = document.getElementById("communityComments");
     if (list) {

@@ -23,7 +23,18 @@ export default async function (req, res) {
       counts(),
       db.query("SELECT id, display_name, body, created_at FROM arythm_comments WHERE status = 'approved' ORDER BY created_at DESC LIMIT 30")
     ]);
-    return res.json({ success: true, stats, comments: comments.rows });
+    let githubDownloads = null;
+    try {
+      const releaseResponse = await fetch('https://api.github.com/repos/shantiniketanrewasi2011-prog/Amusic.app/releases/tags/First_release', {
+        headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'Arythm-Website' }
+      });
+      if (releaseResponse.ok) {
+        const release = await releaseResponse.json();
+        const apk = (release.assets || []).find(asset => asset.name === 'Amusic.apk');
+        if (apk) githubDownloads = apk.download_count;
+      }
+    } catch (_) {}
+    return res.json({ success: true, stats: { ...stats, github_downloads: githubDownloads }, comments: comments.rows });
   }
 
   const body = req.body || {};
